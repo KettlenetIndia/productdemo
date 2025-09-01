@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="productTable">
+    <table style="width:100%; border-collapse:collapse; margin-top:0.5rem; font-family:Arial, sans-serif; font-size:13px; table-layout:fixed;">
+        <thead>
+        <tr>
+            <th style="text-align:left; padding:6px 8px; background:#f8f9fa; border-bottom:2px solid #ddd; width:25%;">Product</th>
+            <th style="text-align:left; padding:6px 8px; background:#f8f9fa; border-bottom:2px solid #ddd; width:20%;">Vendor</th>
+            <th style="text-align:left; padding:6px 8px; background:#f8f9fa; border-bottom:2px solid #ddd; width:55%;">Variants</th>
+        </tr>
+        </thead>
+
+        <tbody th:each="product : ${products}">
+        <tr style="background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.05);">
+
+            <!-- Product -->
+            <td style="padding:6px 8px; vertical-align:top;">
+                <div>
+                    <strong th:text="${product.title}" style="display:block; margin-bottom:2px; font-size:13px;"></strong>
+<!--                    <small>ID: <span th:text="${product.id}"></span></small>-->
+                </div>
+            </td>
+
+            <!-- Vendor -->
+            <td style="padding:6px 8px; vertical-align:top; font-size:12px; color:#555;"
+                th:text="${product.vendor}"></td>
+
+            <!-- Variants column with scroll -->
+            <td style="padding:6px 8px; vertical-align:top;">
+                <!-- fixed-width scrollable container -->
+                <div style="max-width:100%; width:100%; overflow-x:auto; overflow-y:hidden;">
+                    <div style="display:flex; flex-wrap:nowrap; gap:8px;">
+
+                        <!-- Each variant card -->
+                        <div th:each="variant : ${product.variants}"
+                             style="flex:0 0 auto; width:120px; background:#fff; border:1px solid #ddd; border-radius:6px; padding:6px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.05);">
+
+                            <!-- Image -->
+                            <img th:if="${variant.featured_image != null}"
+                                 th:src="${variant.featured_image.src}"
+                                 alt="Variant Image"
+                                 style="width:60px; height:60px; object-fit:cover; border-radius:6px; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-bottom:4px;" />
+
+                            <!-- Placeholder if no image -->
+                            <div th:if="${variant.featured_image == null}"
+                                 style="width:60px; height:60px; border-radius:6px; background:#f2f2f2; margin:0 auto 4px auto; display:flex; align-items:center; justify-content:center; color:#aaa; font-size:10px; font-weight:600;">
+                                No Img
+                            </div>
+
+                            <!-- Title & Price -->
+                            <div th:text="${variant.title}" style="font-size:11px; font-weight:600; margin-bottom:2px;"></div>
+                            <div th:text="${variant.price}" style="font-size:12px; font-weight:700; color:#28a745;"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

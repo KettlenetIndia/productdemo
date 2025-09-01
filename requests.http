@@ -1,0 +1,4 @@
+### Post "Hello!"
+GET http://localhost:8080/products/allproducts
+Content-Type: application/json
+

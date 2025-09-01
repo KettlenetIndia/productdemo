@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products</title>
+
+    <!-- Font Awesome WebJar -->
+    <link rel="stylesheet" href="/webjars/font-awesome/7.0.0/css/all.css"/>
+    <!-- HTMX -->
+    <script src="/webjars/htmx.org/1.9.12/dist/htmx.min.js"></script>
+
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 2rem;
+            background: #f9fafb;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        th {
+            background-color: #f3f4f6;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        button:hover {
+            background-color: #1e40af;
+        }
+        input {
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            width: 100%;
+        }
+        .form-row {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-box"></i> Product Management</h1>
+    <button hx-get="/products/list" hx-target="#product-container" hx-swap="innerHTML">
+        <i class="fas fa-download"></i> Load Products
+    </button>
+</header>
+
+<!-- Add Product Form -->
+<div class="card">
+    <h2><i class="fas fa-plus-circle"></i> Add Product</h2>
+    <form hx-post="/products/add"
+          hx-target="#product-container"
+          hx-swap="outerHTML"
+          enctype="multipart/form-data">
+
+        <!-- Product Info -->
+        <label for="title">Product Title:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="vendor">Vendor:</label>
+        <input type="text" id="vendor" name="vendor" required>
+
+
+
+        <!-- Variant Info -->
+        <label for="variantTitle">Variant Title:</label>
+        <input type="text" id="variantTitle" name="variantTitle" required>
+
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" step="0.01" required>
+
+        <label for="imageFile">Image:</label>
+        <input type="file" id="imageFile" name="imageFile" accept="image/*">
+
+        <button type="submit">Add Product</button>
+    </form>
+</div>
+
+<!-- Container for product table -->
+<div id="product-container" class="card">
+    <p><i class="fas fa-info-circle"></i> Click "Load Products" to display products.</p>
+</div>
+
+
+
+</body>
+</html>

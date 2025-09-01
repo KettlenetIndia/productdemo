@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Product</title>
+
+    <!-- Font Awesome WebJar (latest v7.0.0) -->
+    <link rel="stylesheet" href="/webjars/font-awesome/7.0.0/css/all.css"/>
+
+    <!-- HTMX -->
+    <script src="/webjars/htmx.org/1.9.12/dist/htmx.min.js"></script>
+
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 2rem;
+            background: #f9fafb;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        .alert {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body>
+
+<header style="text-align:center; margin-bottom:2rem;">
+    <h1><i class="fas fa-box"></i> Add Product</h1>
+</header>
+
+<main>
+    <div class="card">
+        <form hx-post="/products" hx-target="#product-message" hx-swap="innerHTML">
+            <div class="form-group">
+                <label for="name">Product Name</label>
+                <input type="text" id="name" name="name" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" id="price" name="price" step="0.01" required/>
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-plus"></i> Add Product
+            </button>
+        </form>
+
+        <!-- HTMX injects the server response here -->
+        <div id="product-message"></div>
+    </div>
+</main>
+
+</body>
+</html>
